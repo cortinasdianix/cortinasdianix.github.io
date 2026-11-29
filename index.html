@@ -124,7 +124,7 @@
         <a href="#agendar" class="btn btn-primary btn-sm btn-desktop">
           <i class="fa-solid fa-calendar-check"></i> Agendar Visita
         </a>
-        <button class="nav-toggle" id="navToggle" aria-label="Abrir Menú">
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-controls="navMenu" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -449,279 +449,243 @@
         <p>Haz clic en cada categoría para filtrar nuestros trabajos o pulsa en una imagen para verla en detalle y cotizarla al instante.</p>
       </div>
 
+      <div class="gallery-search">
+        <label class="sr-only" for="gallerySearch">Buscar un modelo o producto</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="gallerySearch" type="search" placeholder="Busca cortinas, rollers, persianas…" autocomplete="off">
+        <p id="galleryResultCount" class="gallery-result-count" aria-live="polite"></p>
+      </div>
+
       <!-- Filtros por Pestañas -->
       <div class="gallery-filters-wrapper">
         <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">Todos los Trabajos</button>
-          <button class="filter-btn" data-filter="persiana-horizontal">Persiana horizontal</button>
-          <button class="filter-btn" data-filter="persiana-vertical">Persiana vertical</button>
-          <button class="filter-btn" data-filter="roller-blackout">Roller blackout</button>
-          <button class="filter-btn" data-filter="roller-duo">Roller duo</button>
-          <button class="filter-btn" data-filter="roller-screen">Roller screen</button>
-          <button class="filter-btn" data-filter="fundas-mueble">Fundas de mueble</button>
-          <button class="filter-btn" data-filter="fundas-silla">Fundas de silla</button>
-          <button class="filter-btn" data-filter="estor">Estor</button>
-          <button class="filter-btn" data-filter="cortinas-sala-dormitorio">Cortinas para sala y dormitorio</button>
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos los Trabajos</button>
+          <button class="filter-btn" data-filter="persiana-horizontal" aria-pressed="false">Persiana horizontal</button>
+          <button class="filter-btn" data-filter="persiana-vertical" aria-pressed="false">Persiana vertical</button>
+          <button class="filter-btn" data-filter="roller-blackout" aria-pressed="false">Roller blackout</button>
+          <button class="filter-btn" data-filter="roller-duo" aria-pressed="false">Roller duo</button>
+          <button class="filter-btn" data-filter="roller-screen" aria-pressed="false">Roller screen</button>
+          <button class="filter-btn" data-filter="fundas-mueble" aria-pressed="false">Fundas de mueble</button>
+          <button class="filter-btn" data-filter="fundas-silla" aria-pressed="false">Fundas de silla</button>
+          <button class="filter-btn" data-filter="estor" aria-pressed="false">Estor</button>
+          <button class="filter-btn" data-filter="cortinas-sala-dormitorio" aria-pressed="false">Cortinas para sala y dormitorio</button>
         </div>
       </div>
 
       <!-- Grid de Galería -->
       <div class="gallery-grid" id="galleryGrid">
-
-        <!-- 1. Persiana horizontal -->
-        <div class="gallery-item" data-category="persiana-horizontal">
+        <article class="gallery-item" data-category="persiana-horizontal">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/persiana_horizontal.jpg" alt="Persiana horizontal moderna de madera instalada en sala" loading="lazy">
             <span class="gallery-badge">Persiana horizontal</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Persiana Horizontal de Madera y Aluminio"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
             <h3 class="gallery-title">Persiana Horizontal de Madera y Aluminio</h3>
-            <p class="gallery-desc">Control milimétrico del paso de la luz con láminas de acabado natural y moderno. Ideal para salas de estar, estudios y oficinas.</p>
+            <p class="gallery-desc">Control milim&#233;trico del paso de la luz con l&#225;minas de acabado natural y moderno. Ideal para salas de estar, estudios y oficinas.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-star"></i> Acabado Premium
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20la%20Persiana%20Horizontal" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Acabado Premium</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20la%20Persiana%20Horizontal" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 2. Persiana vertical -->
-        <div class="gallery-item" data-category="persiana-vertical">
+        <article class="gallery-item" data-category="persiana-vertical">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/persiana_vertical.jpg" alt="Persiana vertical instalada en amplios ventanales" loading="lazy">
             <span class="gallery-badge">Persiana vertical</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Persiana Vertical para Grandes Ventanales"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
             <h3 class="gallery-title">Persiana Vertical para Grandes Ventanales</h3>
             <p class="gallery-desc">Lamas verticales en tela resinada o PVC de suave deslizamiento horizontal. Excelente control solar para mamparas corredizas y terrazas.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-star"></i> Ideal para Mamparas
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20la%20Persiana%20Vertical" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Ideal para Mamparas</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20la%20Persiana%20Vertical" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 3. Roller blackout -->
-        <div class="gallery-item" data-category="roller-blackout">
+        <article class="gallery-item" data-category="roller-blackout">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/roller_blackout.jpg" alt="Roller blackout 100% oscuridad en dormitorio moderno" loading="lazy">
             <span class="gallery-badge">Roller blackout</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Roller Blackout Privacidad Total"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
             <h3 class="gallery-title">Roller Blackout Privacidad Total</h3>
-            <p class="gallery-desc">Bloqueo al 100% del ingreso de luz solar y aislamiento térmico. La opción por excelencia para dormitorios principales y salas de cine.</p>
+            <p class="gallery-desc">Bloqueo al 100% del ingreso de luz solar y aislamiento t&#233;rmico. La opci&#243;n por excelencia para dormitorios principales y salas de cine.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-moon"></i> 100% Oscuridad
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20el%20Roller%20Blackout" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> 100% Oscuridad</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20el%20Roller%20Blackout" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 4. Roller duo -->
-        <div class="gallery-item" data-category="roller-duo">
+        <article class="gallery-item" data-category="roller-duo">
           <div class="gallery-thumb-wrap">
-            <img src="assets/images/roller_duo.jpg" alt="Roller duo cebra día y noche en sala contemporánea" loading="lazy">
+            <img src="assets/images/roller_duo.jpg" alt="Roller duo cebra d&#237;a y noche en sala contempor&#225;nea" loading="lazy">
             <span class="gallery-badge">Roller duo</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Roller D&#250;o (Cebra D&#237;a y Noche)"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Roller Dúo (Cebra Día y Noche)</h3>
-            <p class="gallery-desc">Diseño vanguardista de doble tela con franjas transparentes y opacas que se superponen para graduar luz y privacidad al instante.</p>
+            <h3 class="gallery-title">Roller D&#250;o (Cebra D&#237;a y Noche)</h3>
+            <p class="gallery-desc">Dise&#241;o vanguardista de doble tela con franjas transparentes y opacas que se superponen para graduar luz y privacidad al instante.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-sun"></i> Doble Función
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20el%20Roller%20Duo" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Doble Funci&#243;n</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20el%20Roller%20Duo" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 5. Roller screen -->
-        <div class="gallery-item" data-category="roller-screen">
+        <article class="gallery-item" data-category="roller-screen">
           <div class="gallery-thumb-wrap">
-            <img src="assets/images/roller_screen.jpg" alt="Roller screen con filtrado solar y visión hacia el exterior" loading="lazy">
+            <img src="assets/images/roller_screen.jpg" alt="Roller screen con filtrado solar y visi&#243;n hacia el exterior" loading="lazy">
             <span class="gallery-badge">Roller screen</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Roller Screen con Filtro Solar UV"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
             <h3 class="gallery-title">Roller Screen con Filtro Solar UV</h3>
-            <p class="gallery-desc">Permite el paso de luz natural agradable sin reflejos y mantiene la vista panorámica al exterior, protegiendo tus muebles de los rayos UV.</p>
+            <p class="gallery-desc">Permite el paso de luz natural agradable sin reflejos y mantiene la vista panor&#225;mica al exterior, protegiendo tus muebles de los rayos UV.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-shield"></i> Filtro UV 95%
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20el%20Roller%20Screen" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Filtro UV 95%</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20el%20Roller%20Screen" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 6. Fundas de mueble -->
-        <div class="gallery-item" data-category="fundas-mueble">
+        <article class="gallery-item" data-category="fundas-mueble">
           <div class="gallery-thumb-wrap">
-            <img src="assets/images/fundas_mueble.jpg" alt="Fundas de mueble a medida para sofá seccional" loading="lazy">
+            <img src="assets/images/fundas_mueble.jpg" alt="Fundas de mueble a medida para sof&#225; seccional" loading="lazy">
             <span class="gallery-badge">Fundas de mueble</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Fundas a Medida para Muebles y Sof&#225;s"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Fundas a Medida para Muebles y Sofás</h3>
-            <p class="gallery-desc">Protege o renueva tu juego de sala. Confección anatómica en telas gruesas y lavables para sofás individuales, de 2 y 3 cuerpos o seccionales.</p>
+            <h3 class="gallery-title">Fundas a Medida para Muebles y Sof&#225;s</h3>
+            <p class="gallery-desc">Protege o renueva tu juego de sala. Confecci&#243;n anat&#243;mica en telas gruesas y lavables para sof&#225;s individuales, de 2 y 3 cuerpos o seccionales.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-couch"></i> Ajuste Anatómico
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20Fundas%20de%20Mueble" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Ajuste Anat&#243;mico</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20Fundas%20de%20Mueble" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 7. Fundas de silla -->
-        <div class="gallery-item" data-category="fundas-silla">
+        <article class="gallery-item" data-category="fundas-silla">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/fundas_silla.jpg" alt="Fundas de silla para comedor de lujo y eventos" loading="lazy">
             <span class="gallery-badge">Fundas de silla</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Fundas de Silla para Comedor y Eventos"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
             <h3 class="gallery-title">Fundas de Silla para Comedor y Eventos</h3>
-            <p class="gallery-desc">Confección entallada para respaldos y asientos con telas resistentes a manchas y fácil lavado. Dale un aire sofisticado a tu comedor.</p>
+            <p class="gallery-desc">Confecci&#243;n entallada para respaldos y asientos con telas resistentes a manchas y f&#225;cil lavado. Dale un aire sofisticado a tu comedor.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-chair"></i> Fácil Lavado
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20Fundas%20de%20Silla" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> F&#225;cil Lavado</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20Fundas%20de%20Silla" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 8. Estor -->
-        <div class="gallery-item" data-category="estor">
+        <article class="gallery-item" data-category="estor">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/estor.jpg" alt="Estor romano y paquetto moderno en ventana" loading="lazy">
             <span class="gallery-badge">Estor</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Estor Cl&#225;sico con Cenefa y Tul"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Estor Clásico con Cenefa y Tul</h3>
-            <p class="gallery-desc">Pliegues horizontales simétricos y minimalistas confeccionados en lino, algodón o telas pesadas. Ideal para ventanas de cocina, salitas y dormitorios.</p>
+            <h3 class="gallery-title">Estor Cl&#225;sico con Cenefa y Tul</h3>
+            <p class="gallery-desc">Pliegues horizontales sim&#233;tricos y minimalistas confeccionados en lino, algod&#243;n o telas pesadas. Ideal para ventanas de cocina, salitas y dormitorios.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-border-all"></i> Diseño Minimalista
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20Estores" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Dise&#241;o Minimalista</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20Estores" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 9. Cortinas para sala y dormitorio (Opción 1: Sala) -->
-        <div class="gallery-item" data-category="cortinas-sala-dormitorio">
+        <article class="gallery-item" data-category="cortinas-sala-dormitorio">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/cortinas_sala.jpg" alt="Cortinas de doble riel para sala con visillo de lino" loading="lazy">
             <span class="gallery-badge">Cortinas para sala</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Cortinas Cl&#225;sicas y Modernas para Sala"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Cortinas Clásicas y Modernas para Sala</h3>
-            <p class="gallery-desc">Caída elegante de piso a techo con combinación de tela pesada y visillo traslúcido. Rieles hoteleros de suave deslizamiento.</p>
+            <h3 class="gallery-title">Cortinas Cl&#225;sicas y Modernas para Sala</h3>
+            <p class="gallery-desc">Ca&#237;da elegante de piso a techo con combinaci&#243;n de tela pesada y visillo trasl&#250;cido. Rieles hoteleros de suave deslizamiento.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-gem"></i> Doble Riel
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20Cortinas%20para%20Sala" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Doble Riel</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20Cortinas%20para%20Sala" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- 9. Cortinas para sala y dormitorio (Opción 2: Dormitorio) -->
-        <div class="gallery-item" data-category="cortinas-sala-dormitorio">
+        <article class="gallery-item" data-category="cortinas-sala-dormitorio">
           <div class="gallery-thumb-wrap">
             <img src="assets/images/cortinas_dormitorio.jpg" alt="Cortinas elegantes para dormitorio con pliegues perfectos" loading="lazy">
             <span class="gallery-badge">Cortinas para dormitorio</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Cortinas Confort &amp; Blackout para Dormitorio"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Cortinas Confort & Blackout para Dormitorio</h3>
-            <p class="gallery-desc">Confección en telas jacquard y terciopelo suave con forro oscurecedor para propiciar un descanso reparador y privacidad absoluta.</p>
+            <h3 class="gallery-title">Cortinas Confort &amp; Blackout para Dormitorio</h3>
+            <p class="gallery-desc">Confecci&#243;n en telas jacquard y terciopelo suave con forro oscurecedor para propiciar un descanso reparador y privacidad absoluta.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-bed"></i> Confort & Descanso
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20interesa%20cotizar%20Cortinas%20para%20Dormitorio" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Confort &amp; Descanso</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20interesa%20cotizar%20Cortinas%20para%20Dormitorio" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Proyecto Real DIANIX (Cortinas con pliegues en dormitorio) -->
-        <div class="gallery-item" data-category="cortinas-sala-dormitorio">
+        <article class="gallery-item" data-category="cortinas-sala-dormitorio">
           <div class="gallery-thumb-wrap">
-            <img src="assets/images/proyecto_real_dianix.jpg" alt="Instalación real de cortinas plisadas en dormitorio por Cortinas DIANIX" loading="lazy">
+            <img src="assets/images/proyecto_real_dianix.jpg" alt="Instalaci&#243;n real de cortinas plisadas en dormitorio por Cortinas DIANIX" loading="lazy">
             <span class="gallery-badge">Proyecto Real DIANIX</span>
             <div class="gallery-overlay-actions">
-              <button class="btn-zoom" title="Ver foto completa"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button class="btn-zoom" type="button" title="Ver foto completa" aria-label="Ver foto de Cortina Cl&#225;sica con Ojales y Alzapa&#241;os"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
             </div>
           </div>
           <div class="gallery-body">
-            <h3 class="gallery-title">Cortina Clásica con Ojales y Alzapaños</h3>
+            <h3 class="gallery-title">Cortina Cl&#225;sica con Ojales y Alzapa&#241;os</h3>
             <p class="gallery-desc">Trabajo real confeccionado con pliegues tipo pellizco (pinch pleat), tela de alta densidad y abrazaderas a juego para dormitorio.</p>
             <div class="gallery-actions">
-              <div class="gallery-specs">
-                <i class="fa-solid fa-certificate"></i> Confección Propia
-              </div>
-              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX,%20me%20encant%C3%B3%20el%20modelo%20de%20cortinas%20plisadas%20para%20dormitorio%20de%20su%20galer%C3%ADa" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-                <i class="fa-brands fa-whatsapp"></i> Cotizar
-              </a>
+              <div class="gallery-specs"><i class="fa-solid fa-star"></i> Confecci&#243;n Propia</div>
+              <a href="https://wa.me/51945271630?text=Hola%20Cortinas%20DIANIX%2C%20me%20encant%C3%B3%20el%20modelo%20de%20cortinas%20plisadas%20para%20dormitorio%20de%20su%20galer%C3%ADa" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm"><i class="fa-brands fa-whatsapp"></i> Cotizar</a>
             </div>
           </div>
-        </div>
-
+        </article>
       </div>
+      <p id="galleryEmptyState" class="gallery-empty-state" role="status" hidden>No encontramos modelos con esa búsqueda. Prueba con otra palabra o categoría.</p>
+    </div>
+  </section>
+
+  <section class="category-catalog-modal" id="categoryCatalogModal" aria-hidden="true">
+    <div class="category-catalog-dialog" role="dialog" aria-modal="true" aria-labelledby="categoryCatalogTitle" tabindex="-1">
+      <button class="category-catalog-close" id="categoryCatalogClose" type="button" aria-label="Cerrar catálogo">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <span class="section-tag"><i class="fa-regular fa-images" aria-hidden="true"></i> Catálogo de diseños</span>
+      <h2 id="categoryCatalogTitle"></h2>
+      <p class="category-catalog-intro">Explora los diseños de esta categoría y escríbenos para cotizar el que más te guste.</p>
+      <div class="category-catalog-grid" id="categoryCatalogGrid"></div>
+      <p class="category-catalog-empty" id="categoryCatalogEmpty" hidden>No encontramos diseños con esa búsqueda.</p>
     </div>
   </section>
 
@@ -819,8 +783,19 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="bookDate">Día preferido para la visita</label>
-                  <input type="text" id="bookDate" class="form-control" placeholder="Ej: Este Sábado por la mañana">
+                  <input type="date" id="bookDate" class="form-control" aria-describedby="bookDateHint">
+                  <small id="bookDateHint" class="form-hint">Elige una fecha preferida desde hoy; la confirmamos por WhatsApp.</small>
                 </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bookTime">Horario preferido</label>
+                <select id="bookTime" class="form-control">
+                  <option value="">Indistinto</option>
+                  <option value="Mañana (9:00 a. m. – 12:00 p. m.)">Mañana (9:00 a. m. – 12:00 p. m.)</option>
+                  <option value="Tarde (12:00 p. m. – 5:00 p. m.)">Tarde (12:00 p. m. – 5:00 p. m.)</option>
+                  <option value="Final de la tarde (5:00 p. m. – 7:00 p. m.)">Final de la tarde (5:00 p. m. – 7:00 p. m.)</option>
+                </select>
               </div>
 
               <div class="form-group">
@@ -915,6 +890,43 @@
           </div>
         </div>
       </div>
+
+      <div class="testimonial-submit-card reveal-on-scroll">
+        <div class="testimonial-submit-copy">
+          <span class="section-tag"><i class="fa-regular fa-comment-dots"></i> Tu experiencia</span>
+          <h3>¿Ya trabajaste con nosotros?</h3>
+          <p>Cuéntanos cómo te fue. Enviaremos tu comentario por WhatsApp para revisarlo; solo lo publicaremos en la web si nos das permiso.</p>
+        </div>
+        <form id="testimonialForm" class="testimonial-submit-form">
+          <div class="form-group-row">
+            <div class="form-group">
+              <label class="form-label" for="testimonialName">Tu nombre</label>
+              <input class="form-control" id="testimonialName" type="text" maxlength="60" placeholder="¿Cómo te llamas?" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="testimonialRating">Tu calificación</label>
+              <select class="form-control" id="testimonialRating" required>
+                <option value="5">★★★★★ — Excelente</option>
+                <option value="4">★★★★☆ — Muy bueno</option>
+                <option value="3">★★★☆☆ — Bueno</option>
+                <option value="2">★★☆☆☆ — Regular</option>
+                <option value="1">★☆☆☆☆ — Puede mejorar</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="testimonialComment">Tu comentario</label>
+            <textarea class="form-control" id="testimonialComment" maxlength="700" placeholder="Comparte tu experiencia con Cortinas DIANIX…" required></textarea>
+          </div>
+          <label class="testimonial-consent">
+            <input id="testimonialConsent" type="checkbox">
+            <span>Autorizo a Cortinas DIANIX a publicar mi comentario y nombre en su página web.</span>
+          </label>
+          <button type="submit" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar comentario
+          </button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -934,7 +946,7 @@
       <div class="faqs-container reveal-on-scroll">
         <!-- FAQ 1 -->
         <div class="faq-item active">
-          <button class="faq-question">
+          <button class="faq-question" aria-expanded="true">
             <span>¿Cómo funciona la visita técnica a domicilio?</span>
             <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
           </button>
@@ -945,7 +957,7 @@
 
         <!-- FAQ 2 -->
         <div class="faq-item">
-          <button class="faq-question">
+          <button class="faq-question" aria-expanded="false">
             <span>¿Cuánto tiempo demora la confección e instalación?</span>
             <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
           </button>
@@ -956,7 +968,7 @@
 
         <!-- FAQ 3 -->
         <div class="faq-item">
-          <button class="faq-question">
+          <button class="faq-question" aria-expanded="false">
             <span>¿Qué diferencia hay entre Roller Screen, Blackout y Dúo?</span>
             <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
           </button>
@@ -967,7 +979,7 @@
 
         <!-- FAQ 4 -->
         <div class="faq-item">
-          <button class="faq-question">
+          <button class="faq-question" aria-expanded="false">
             <span>¿Hacen fundas para muebles de formas especiales o seccionales?</span>
             <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
           </button>
@@ -978,7 +990,7 @@
 
         <!-- FAQ 5 -->
         <div class="faq-item">
-          <button class="faq-question">
+          <button class="faq-question" aria-expanded="false">
             <span>¿Qué garantía ofrecen en sus productos e instalación?</span>
             <div class="faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
           </button>
@@ -1269,5 +1281,10 @@
 
   <!-- Custom Scripts -->
   <script src="js/main.js"></script>
+  <script type="module" src="js/catalogos/render.js"></script>
 </body>
 </html>
+
+
+
+

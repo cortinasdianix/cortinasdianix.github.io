@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const navMenu = document.getElementById('navMenu');
   const menuOverlay = document.getElementById('menuOverlay');
   const navLinks = document.querySelectorAll('.nav-link');
+  const setMenuExpanded = (expanded) => {
+    if (navToggle) navToggle.setAttribute('aria-expanded', String(expanded));
+  };
 
   // Sticky header en scroll
   window.addEventListener('scroll', () => {
@@ -47,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         navMenu.classList.add('open');
         menuOverlay.classList.add('active');
+        setMenuExpanded(true);
         document.body.style.overflow = 'hidden';
       }
     });
@@ -56,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeMenu = () => {
     if (navMenu) navMenu.classList.remove('open');
     if (menuOverlay) menuOverlay.classList.remove('active');
+    setMenuExpanded(false);
     document.body.style.overflow = '';
   };
 
@@ -106,7 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusBadges = document.querySelectorAll('.live-status-indicator');
     if (!statusBadges.length) return;
 
-    const now = new Date();
+    // El horario comercial se calcula con la hora local de Perú, aunque el
+    // visitante esté navegando desde otra zona horaria.
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Lima' }));
     // Ajustar a hora local (o día de la semana)
     const day = now.getDay(); // 0 = Domingo, 1-6 = Lunes a Sábado
     const hour = now.getHours();
@@ -159,32 +166,130 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
+  const gallerySearch = document.getElementById('gallerySearch');
+  const galleryResultCount = document.getElementById('galleryResultCount');
+  const galleryEmptyState = document.getElementById('galleryEmptyState');
+  const categoryCatalogModal = document.getElementById('categoryCatalogModal');
+  const categoryCatalogDialog = categoryCatalogModal?.querySelector('.category-catalog-dialog');
+  const categoryCatalogTitle = document.getElementById('categoryCatalogTitle');
+  const categoryCatalogGrid = document.getElementById('categoryCatalogGrid');
+  const categoryCatalogEmpty = document.getElementById('categoryCatalogEmpty');
+  const categoryCatalogClose = document.getElementById('categoryCatalogClose');
+  let openCatalogCategory = null;
+  let catalogTrigger = null;
+
+  const normalizeSearchText = (value) => value
+    .toLocaleLowerCase('es')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const updateGallery = () => {
+    const activeFilter = document.querySelector('.filter-btn.active')?.getAttribute('data-filter') || 'all';
+    const query = normalizeSearchText(gallerySearch?.value.trim() || '');
+    let visibleCount = 0;
+
+    galleryItems.forEach(item => {
+      const categoryMatches = activeFilter === 'all' || item.dataset.category === activeFilter;
+      const searchMatches = !query || normalizeSearchText(item.textContent).includes(query);
+      const isVisible = categoryMatches && searchMatches;
+      item.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+
+    if (galleryResultCount) {
+      galleryResultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'modelo' : 'modelos'}`;
+    }
+    if (galleryEmptyState) galleryEmptyState.hidden = visibleCount > 0;
+    if (openCatalogCategory) renderCategoryCatalog();
+  };
+
+  const renderCategoryCatalog = () => {
+    if (!categoryCatalogGrid || !openCatalogCategory) return;
+    const query = normalizeSearchText(gallerySearch?.value.trim() || '');
+    const matches = [...galleryItems].filter(item => {
+      const categoryMatches = openCatalogCategory === 'all' || item.dataset.category === openCatalogCategory;
+      return categoryMatches && (!query || normalizeSearchText(item.textContent).includes(query));
+    });
+
+    categoryCatalogGrid.replaceChildren();
+    matches.forEach(item => {
+      const image = item.querySelector('.gallery-thumb-wrap img');
+      const title = item.querySelector('.gallery-title')?.textContent.trim() || '';
+      const description = item.querySelector('.gallery-desc')?.textContent.trim() || '';
+      const quoteLink = item.querySelector('.gallery-actions a[href*="wa.me"]');
+      const card = document.createElement('article');
+      card.className = 'category-design-card';
+
+      if (image) {
+        const preview = document.createElement('img');
+        preview.src = image.getAttribute('src');
+        preview.alt = image.alt;
+        preview.loading = 'lazy';
+        card.append(preview);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'category-design-body';
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const copy = document.createElement('p');
+      copy.textContent = description;
+      body.append(heading, copy);
+
+      if (quoteLink) {
+        const quote = document.createElement('a');
+        quote.className = 'btn btn-soft btn-sm';
+        quote.href = quoteLink.href;
+        quote.target = '_blank';
+        quote.rel = 'noopener noreferrer';
+        quote.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Cotizar este diseño';
+        body.append(quote);
+      }
+
+      card.append(body);
+      categoryCatalogGrid.append(card);
+    });
+
+    if (categoryCatalogEmpty) categoryCatalogEmpty.hidden = matches.length > 0;
+  };
+
+  const openCategoryCatalog = (category, label, trigger) => {
+    openCatalogCategory = category;
+    catalogTrigger = trigger || document.activeElement;
+    if (categoryCatalogTitle) categoryCatalogTitle.textContent = label;
+    renderCategoryCatalog();
+    if (categoryCatalogModal) {
+      categoryCatalogModal.classList.add('active');
+      categoryCatalogModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      categoryCatalogClose?.focus();
+    }
+  };
+
+  const closeCategoryCatalog = () => {
+    if (!categoryCatalogModal) return;
+    categoryCatalogModal.classList.remove('active');
+    categoryCatalogModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    openCatalogCategory = null;
+    catalogTrigger?.focus();
+  };
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-filter');
-
-      galleryItems.forEach(item => {
-        const itemCategory = item.getAttribute('data-category');
-        if (filterValue === 'all' || itemCategory === filterValue) {
-          item.style.display = 'flex';
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'scale(1)';
-          }, 20);
-        } else {
-          item.style.opacity = '0';
-          item.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            item.style.display = 'none';
-          }, 250);
-        }
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
       });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      updateGallery();
+      openCategoryCatalog(btn.dataset.filter, btn.textContent.trim(), btn);
     });
   });
+
+  if (gallerySearch) gallerySearch.addEventListener('input', updateGallery);
+  updateGallery();
 
   /* ==========================================================================
      4. LIGHTBOX MODAL INTERACTIVO
@@ -243,10 +348,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Click en la imagen misma de la tarjeta
   document.querySelectorAll('.gallery-thumb-wrap').forEach(wrap => {
+    const image = wrap.querySelector('img');
+    const parentItem = wrap.closest('.gallery-item');
+    if (image && parentItem) {
+      const categoryButton = document.querySelector(`.filter-btn[data-filter="${parentItem.dataset.category}"]`);
+      image.setAttribute('role', 'button');
+      image.setAttribute('tabindex', '0');
+      image.setAttribute('aria-label', `Ver catálogo: ${categoryButton?.textContent.trim() || 'diseños'}`);
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          wrap.click();
+        }
+      });
+    }
+
     wrap.addEventListener('click', () => {
       const parentItem = wrap.closest('.gallery-item');
-      if (parentItem) openLightbox(parentItem);
+      if (parentItem) {
+        const category = parentItem.dataset.category;
+        const categoryButton = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+        filterBtns.forEach(button => {
+          const isActive = button.dataset.filter === category;
+          button.classList.toggle('active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        });
+        updateGallery();
+        openCategoryCatalog(category, categoryButton?.textContent.trim() || 'Catálogo de diseños', image || wrap);
+      }
     });
+  });
+
+  if (categoryCatalogClose) categoryCatalogClose.addEventListener('click', closeCategoryCatalog);
+  if (categoryCatalogModal) {
+    categoryCatalogModal.addEventListener('click', (event) => {
+      if (event.target === categoryCatalogModal) closeCategoryCatalog();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && categoryCatalogModal?.classList.contains('active')) {
+      closeCategoryCatalog();
+    }
+    if (event.key === 'Tab' && categoryCatalogModal?.classList.contains('active')) {
+      const focusable = categoryCatalogDialog?.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -267,6 +423,15 @@ document.addEventListener('DOMContentLoaded', () => {
      5. AGENDADOR INTERACTIVO DE VISITAS / COTIZADOR POR WHATSAPP
      ========================================================================== */
   const bookingForm = document.getElementById('bookingForm');
+  const bookingDateInput = document.getElementById('bookDate');
+  if (bookingDateInput) {
+    const peruDateParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const peruToday = `${peruDateParts.find(part => part.type === 'year').value}-${peruDateParts.find(part => part.type === 'month').value}-${peruDateParts.find(part => part.type === 'day').value}`;
+    bookingDateInput.min = peruToday;
+  }
+
   if (bookingForm) {
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -276,7 +441,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const product = document.getElementById('bookProduct').value;
       const windows = document.getElementById('bookWindows').value;
       const district = document.getElementById('bookDistrict').value.trim();
-      const date = document.getElementById('bookDate').value;
+      const dateValue = document.getElementById('bookDate').value;
+      const date = dateValue ? new Intl.DateTimeFormat('es-PE', {
+        dateStyle: 'long', timeZone: 'UTC'
+      }).format(new Date(`${dateValue}T12:00:00Z`)) : '';
+      const time = document.getElementById('bookTime').value;
       const notes = document.getElementById('bookNotes').value.trim();
 
       let message = `*SOLICITUD DE VISITA A DOMICILIO - CORTINAS DIANIX*\n\n`;
@@ -286,6 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
       message += `🔢 *N° Aprox. de Ventanas/Espacios:* ${windows}\n`;
       message += `📍 *Distrito / Ubicación:* ${district}\n`;
       if (date) message += `📅 *Fecha Preferida:* ${date}\n`;
+      if (time) message += `🕒 *Horario Preferido:* ${time}\n`;
       if (notes) message += `📝 *Detalles Adicionales:* ${notes}\n\n`;
       message += `_Deseo coordinar la visita técnica con muestrarios de telas._`;
 
@@ -314,7 +484,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ==========================================================================
+  const testimonialForm = document.getElementById('testimonialForm');
+  if (testimonialForm) {
+    testimonialForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('testimonialName').value.trim();
+      const rating = document.getElementById('testimonialRating').value;
+      const comment = document.getElementById('testimonialComment').value.trim();
+      const consent = document.getElementById('testimonialConsent').checked;
+      const stars = '★'.repeat(Number(rating)) + '☆'.repeat(5 - Number(rating));
+
+      const message = [
+        '*COMENTARIO DE CLIENTE - CORTINAS DIANIX*',
+        '',
+        `👤 *Nombre:* ${name}`,
+        `⭐ *Calificación:* ${stars} (${rating}/5)`,
+        `💬 *Comentario:* ${comment}`,
+        `📝 *Permiso para publicar nombre y comentario:* ${consent ? 'Sí' : 'No'}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* ========================================================================== 
      7. ACORDEÓN DE PREGUNTAS FRECUENTES (FAQS)
      ========================================================================== */
   const faqItems = document.querySelectorAll('.faq-item');
@@ -328,14 +521,18 @@ document.addEventListener('DOMContentLoaded', () => {
         faqItems.forEach(otherItem => {
           if (otherItem !== item) {
             otherItem.classList.remove('active');
+            const otherButton = otherItem.querySelector('.faq-question');
+            if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
           }
         });
 
         // Alternar el actual
         if (isActive) {
           item.classList.remove('active');
+          questionBtn.setAttribute('aria-expanded', 'false');
         } else {
           item.classList.add('active');
+          questionBtn.setAttribute('aria-expanded', 'true');
         }
       });
     }
@@ -362,3 +559,4 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(element);
   });
 });
+
